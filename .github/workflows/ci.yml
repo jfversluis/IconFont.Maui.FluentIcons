@@ -11,6 +11,13 @@ jobs:
     runs-on: macos-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Check the fonts' glyph bounding boxes
+        run: |
+          python -m pip install --quiet fonttools
+          python eng/fix_font_bounds.py --check
       - uses: actions/setup-dotnet@v4
         with:
           dotnet-version: |
