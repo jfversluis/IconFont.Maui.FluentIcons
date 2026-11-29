@@ -61,6 +61,8 @@ var source = FluentIcons.Create(FluentIconsRegular.Add24, Colors.Orange, 32);
 
 > **Tip:** Glyph names follow the upstream font. If the font adds/changes glyphs, updating the font file and rebuilding regenerates this API.
 
+> **Updating the fonts:** the upstream fonts store wrong glyph bounding boxes, which makes `FontImageSource` icons off-center on iOS 26+ and Mac Catalyst. After copying new fonts from upstream, run `python3 -m venv .venv && .venv/bin/pip install fonttools && .venv/bin/python eng/fix_font_bounds.py`. CI fails until you do.
+
 ## 📋 Styles & Glyphs
 The source generator emits flat top-level classes for XAML `{x:Static}` compatibility:
 
